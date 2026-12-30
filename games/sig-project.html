@@ -41,7 +41,9 @@
         #copyright-footer { position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 10px; color: #444; letter-spacing: 5px; z-index: 25; pointer-events: none; }
         #phase-notice { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); font-size: 50px; color: #fff; text-shadow: 0 0 30px #0c0c0c; z-index: 5; pointer-events: none; opacity: 0; transition: 0.6s; text-align: center; font-weight: 900; }
     </style>
-<link rel="stylesheet" href="../css/game-theme.css"></head>
+<link rel="stylesheet" href="../css/game-theme.css">
+<link rel="stylesheet" href="../../ypc-shared/ypc-global.css">
+</head>
 <body oncontextmenu="return false;" class="yg-app yg-float"><header class="yg-head"><a href="../index.html"><img src="../assets/logo-mark.png" alt="YPC OFFICIAL"></a><nav><a href="../index.html">ホーム</a><a href="../contents.html">商品購入</a><a href="../omikuji.html">おみくじ</a><a href="../downloads.html">ゲーム</a><a href="../access.html">実績</a><a href="../creator.html">オーナーについて</a><a href="../mypage.html">マイページ</a></nav></header>
 <a href="../contents.html" id="kr-back-btn" style="position:fixed;top:16px;left:16px;z-index:9999;
   padding:9px 16px;border:1px solid rgba(17,17,17,.55);border-radius:9px;
@@ -446,5 +448,7 @@
         window.onkeydown = e => { if(e.code === 'Space') useBomb(); };
         updateHUD();
     </script>
-<style>.ypc-pill{position:fixed;left:6px;bottom:6px;z-index:60;max-width:55vw;margin:0;padding:3px 8px;background:#fafafa;color:#060606;border:1px solid #111111;border-radius:6px;font:700 10px/1.5 sans-serif;pointer-events:none}</style><p class="ypc-pill">非公式サイトです。鉄道会社とは関係ありません。</p></body>
+<style>.ypc-pill{position:fixed;left:6px;bottom:6px;z-index:60;max-width:55vw;margin:0;padding:3px 8px;background:#fafafa;color:#060606;border:1px solid #111111;border-radius:6px;font:700 10px/1.5 sans-serif;pointer-events:none}</style><p class="ypc-pill">非公式サイトです。鉄道会社とは関係ありません。</p>
+<script src="../../ypc-shared/ypc-global.js" defer></script>
+</body>
 </html>

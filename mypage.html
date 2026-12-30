@@ -52,7 +52,9 @@ body>main h2{justify-content:center;border:0!important}body>main h2::after{displ
 body>main .st{border-radius:0;box-shadow:none}body>main .st:hover{transform:none;box-shadow:none;opacity:.8}body>main .st b{border:0;font-weight:600;letter-spacing:.1em}
 body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;text-align:center}body>main dl,body>main section>p{border-radius:0;box-shadow:none;background:#f9f9f9}
 @media(max-width:700px){.menu,.yg-head nav{gap:2px 18px!important}.site-header .header-inner{justify-content:flex-start;padding-left:16px}.main .hero{min-height:60vh}}
-</style></head><body><header class="site-header"><div class="header-inner">
+</style>
+<link rel="stylesheet" href="../ypc-shared/ypc-global.css">
+</head><body><header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="YPC OFFICIAL"></a>
 <div class="header-actions"><a class="cart-link" href="cart.html" aria-label="カートを見る">CART <span class="cart-count" data-cart-count>0</span></a></div>
 </div><div class="menubar"><button class="menu-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('primaryNav').classList.toggle('open'))">☰ メニュー</button><nav class="menu" id="primaryNav" aria-label="メインメニュー"><a href="index.html"><b>ホーム</b><small>Home</small></a><a href="contents.html"><b>商品購入</b><small>Shop</small></a><a href="omikuji.html"><b>おみくじ</b><small>Fortune</small></a><a href="downloads.html"><b>ゲーム</b><small>Games</small></a><a href="access.html"><b>実績</b><small>Records</small></a><a href="creator.html"><b>オーナーについて</b><small>Creator</small></a><a class="active" aria-current="page" href="mypage.html"><b>マイページ</b><small>My Page</small></a></nav></div></header><main class="main"><div class="container page">
@@ -62,4 +64,6 @@ body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;tex
 const owned=new Set(YPC.orders().flatMap(o=>o.items.map(x=>x.id)));
 const list=YPC_PRODUCTS.filter(p=>p.category==='GAME'&&owned.has(p.id));
 document.getElementById('library').innerHTML=list.map(p=>{const slug=p.gamePage.slice(6,-5),a=YPC_GAME_AUTH.account(slug);return `<article class="card"><div class="meta">${p.id}${p.preparing?' / 準備中':''}</div><h3>${p.name}</h3><p>ID：<code>${a.id}</code><br>PASSWORD：<code>${a.password}</code></p><div class="product-actions"><a class="btn small" href="login-${slug}.html">ログインする</a>${p.gameFile?`<a class="btn small secondary" href="${p.gameFile}" download>ZIPを保存</a>`:''}</div></article>`}).join('')||'<div class="empty">購入したゲームはまだありません。<a href="contents.html">ゲームを購入する</a></div>';
-</script></body></html>
+</script>
+<script src="../ypc-shared/ypc-global.js" defer></script>
+</body></html>

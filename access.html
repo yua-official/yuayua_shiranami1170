@@ -52,7 +52,9 @@ body>main h2{justify-content:center;border:0!important}body>main h2::after{displ
 body>main .st{border-radius:0;box-shadow:none}body>main .st:hover{transform:none;box-shadow:none;opacity:.8}body>main .st b{border:0;font-weight:600;letter-spacing:.1em}
 body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;text-align:center}body>main dl,body>main section>p{border-radius:0;box-shadow:none;background:#f9f9f9}
 @media(max-width:700px){.menu,.yg-head nav{gap:2px 18px!important}.site-header .header-inner{justify-content:flex-start;padding-left:16px}.main .hero{min-height:60vh}}
-</style></head><body><header class="site-header"><div class="header-inner">
+</style>
+<link rel="stylesheet" href="../ypc-shared/ypc-global.css">
+</head><body><header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="YPC OFFICIAL"></a>
 <div class="header-actions"><a class="cart-link" href="cart.html" aria-label="カートを見る">CART <span class="cart-count" data-cart-count>0</span></a></div>
 </div><div class="menubar"><button class="menu-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('primaryNav').classList.toggle('open'))">☰ メニュー</button><nav class="menu" id="primaryNav" aria-label="メインメニュー"><a href="index.html"><b>ホーム</b><small>Home</small></a><a href="contents.html"><b>商品購入</b><small>Shop</small></a><a href="omikuji.html"><b>おみくじ</b><small>Fortune</small></a><a href="downloads.html"><b>ゲーム</b><small>Games</small></a><a href="access.html" class="active" aria-current="page"><b>実績</b><small>Records</small></a><a href="creator.html"><b>オーナーについて</b><small>Creator</small></a><a href="mypage.html"><b>マイページ</b><small>My Page</small></a></nav></div></header><main class="main"><div class="container page">
@@ -63,4 +65,6 @@ body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;tex
 const data=krData(),grid=document.getElementById('achv-grid');let got=0;
 KR_GAMES.forEach(g=>{let u=!!data[g.id];if(u)got++;let a=document.createElement('a');a.className='achievement'+(u?' unlocked':'');a.href=g.href;a.innerHTML=`<div class="icon">${g.icon}</div><h3>${g.name}</h3><small>${u?'解除：'+new Date(data[g.id]).toLocaleDateString('ja-JP'):'未プレイ'}</small>`;grid.appendChild(a)});
 document.getElementById('sum-count').textContent=got+'/'+KR_GAMES.length;document.getElementById('sum-percent').textContent=Math.round(got/KR_GAMES.length*100)+'%';
-</script></body></html>
+</script>
+<script src="../ypc-shared/ypc-global.js" defer></script>
+</body></html>
