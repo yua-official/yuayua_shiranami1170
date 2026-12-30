@@ -52,9 +52,7 @@ body>main h2{justify-content:center;border:0!important}body>main h2::after{displ
 body>main .st{border-radius:0;box-shadow:none}body>main .st:hover{transform:none;box-shadow:none;opacity:.8}body>main .st b{border:0;font-weight:600;letter-spacing:.1em}
 body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;text-align:center}body>main dl,body>main section>p{border-radius:0;box-shadow:none;background:#f9f9f9}
 @media(max-width:700px){.menu,.yg-head nav{gap:2px 18px!important}.site-header .header-inner{justify-content:flex-start;padding-left:16px}.main .hero{min-height:60vh}}
-</style>
-<link rel="stylesheet" href="../ypc-shared/ypc-global.css">
-</head><body><header class="site-header"><div class="header-inner">
+</style><link rel="stylesheet" href="ypc-shared/ypc-global.css"></head><body><header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="YPC OFFICIAL"></a>
 <div class="header-actions"><a class="cart-link" href="cart.html" aria-label="カートを見る">CART <span class="cart-count" data-cart-count>0</span></a></div>
 </div><div class="menubar"><button class="menu-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('primaryNav').classList.toggle('open'))">☰ メニュー</button><nav class="menu" id="primaryNav" aria-label="メインメニュー"><a href="index.html"><b>ホーム</b><small>Home</small></a><a href="contents.html" class="active" aria-current="page"><b>商品購入</b><small>Shop</small></a><a href="omikuji.html"><b>おみくじ</b><small>Fortune</small></a><a href="downloads.html"><b>ゲーム</b><small>Games</small></a><a href="access.html"><b>実績</b><small>Records</small></a><a href="creator.html"><b>オーナーについて</b><small>Creator</small></a><a href="mypage.html"><b>マイページ</b><small>My Page</small></a></nav></div></header><main class="main"><div class="container page"><div class="notice"><strong>※表示している価格はシミュレーション用です。実際の料金は一切かからず、すべて無料です。</strong></div>
@@ -69,10 +67,8 @@ function render(){
  const q=document.getElementById('search').value.toLowerCase(),sort=document.getElementById('sort').value;
  const items=YPC_PRODUCTS.filter(p=>p.category==='GAME'&&(p.name+p.description).toLowerCase().includes(q));
  items.sort(sort==='price'?(a,b)=>a.price-b.price:sort==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>a.id.localeCompare(b.id));
- grid.innerHTML=items.map(p=>`<article class="card product-card"><div class="product-art">GAME</div><div class="product-body"><div class="meta">${p.id}${p.preparing?' / 準備中':''}</div><h3>${p.name}</h3><p>${p.description}</p><div class="price">${YPC.money(p.price)}</div><div class="product-actions"><a class="btn small" href="product.html?id=${p.id}">詳細</a><button class="btn small secondary" onclick="addCart('${p.id}')">カートに入れる</button></div></div></article>`).join('')||'<div class="empty">該当するゲームがありません。</div>';
+ grid.innerHTML=items.map(p=>`<article class="card product-card"><div class="product-art">GAME</div><div class="product-body"><div class="meta">${p.id}${p.preparing?' / 準備中':''}</div><h3>${p.name}</h3><p>${p.description}</p><div class="price">${YPC.money(p.price)}</div><span class="ypc-stock" data-ypc-stock="${p.id}">IN STOCK</span><div><span class="ypc-exclusive">ONLINE EXCLUSIVE</span><span class="ypc-exclusive limited">LIMITED EDITION · 1</span></div><div class="product-actions"><a class="btn small" href="product.html?id=${p.id}">詳細</a><button class="btn small secondary" data-ypc-buy="${p.id}" onclick="addCart('${p.id}')">カートに入れる</button></div></div></article>`).join('')||'<div class="empty">該当するゲームがありません。</div>';
 }
-function addCart(id){const p=YPC_PRODUCTS.find(x=>x.id===id),c=YPC.cart(),i=c.find(x=>x.id===id);if(i)i.qty++;else c.push({id,qty:1});YPC.saveCart(c);alert(p.name+'をカートに追加しました。');}
+function addCart(id){const p=YPC_PRODUCTS.find(x=>x.id===id);if(window.YPCInventory&&!YPCInventory.isAvailable(id)){alert('こちらの商品はSOLD OUTです。');return}const c=YPC.cart();if(c.some(x=>x.id===id)){alert('限定1点の商品です。カートには1点まで追加できます。');return}c.push({id,qty:1});YPC.saveCart(c);alert(p.name+'をカートに追加しました。');}
 document.getElementById('search').oninput=render;document.getElementById('sort').onchange=render;render();
-</script>
-<script src="../ypc-shared/ypc-global.js" defer></script>
-</body></html>
+</script><script src="ypc-shared/ypc-global.js"></script></body></html>

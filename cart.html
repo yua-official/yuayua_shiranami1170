@@ -52,9 +52,7 @@ body>main h2{justify-content:center;border:0!important}body>main h2::after{displ
 body>main .st{border-radius:0;box-shadow:none}body>main .st:hover{transform:none;box-shadow:none;opacity:.8}body>main .st b{border:0;font-weight:600;letter-spacing:.1em}
 body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;text-align:center}body>main dl,body>main section>p{border-radius:0;box-shadow:none;background:#f9f9f9}
 @media(max-width:700px){.menu,.yg-head nav{gap:2px 18px!important}.site-header .header-inner{justify-content:flex-start;padding-left:16px}.main .hero{min-height:60vh}}
-</style>
-<link rel="stylesheet" href="../ypc-shared/ypc-global.css">
-</head><body><header class="site-header"><div class="header-inner">
+</style><link rel="stylesheet" href="ypc-shared/ypc-global.css"></head><body><header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="YPC OFFICIAL"></a>
 <div class="header-actions"><a class="cart-link" href="cart.html" aria-label="カートを見る">CART <span class="cart-count" data-cart-count>0</span></a></div>
 </div><div class="menubar"><button class="menu-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('primaryNav').classList.toggle('open'))">☰ メニュー</button><nav class="menu" id="primaryNav" aria-label="メインメニュー"><a href="index.html"><b>ホーム</b><small>Home</small></a><a href="contents.html"><b>商品購入</b><small>Shop</small></a><a href="omikuji.html"><b>おみくじ</b><small>Fortune</small></a><a href="downloads.html"><b>ゲーム</b><small>Games</small></a><a href="access.html"><b>実績</b><small>Records</small></a><a href="creator.html"><b>オーナーについて</b><small>Creator</small></a><a href="mypage.html"><b>マイページ</b><small>My Page</small></a></nav></div></header><main class="main"><div class="container page"><div class="notice"><strong>※表示している価格はシミュレーション用です。実際の料金は一切かからず、すべて無料です。</strong></div>
@@ -63,9 +61,7 @@ body>main .news{border-radius:0;box-shadow:none;background:#f9f9f9!important;tex
 <script src="js/products.js"></script><script>
 const root=document.getElementById('cartContent');
 function render(){let c=YPC.cart();if(!c.length){root.innerHTML='<div class="empty">カートは空です。<p><a class="btn" href="contents.html">商品一覧へ</a></p></div>';return}
-let total=0;root.innerHTML=c.map(x=>{let p=YPC_PRODUCTS.find(y=>y.id===x.id);if(!p)return'';total+=p.price*x.qty;return `<div class="cart-row"><div><strong>${p.name}</strong><small>${p.category} / ${p.id}</small><small>${YPC.money(p.price)} each</small></div><div class="quantity"><button onclick="changeQty('${p.id}',-1)">−</button>${x.qty}<button onclick="changeQty('${p.id}',1)">＋</button></div><strong>${YPC.money(p.price*x.qty)}</strong></div>`}).join('')+`<div class="total-row"><span>TOTAL</span><span>${YPC.money(total)}</span></div><div class="notice">このサイトの注文はデモです。クレジットカード情報などの入力や実際の支払いはありません。</div><a class="btn" href="checkout.html">PROCEED TO ORDER　→</a> <button class="btn secondary" onclick="clearCart()">CLEAR CART</button>`}
-function changeQty(id,d){let c=YPC.cart(),x=c.find(x=>x.id===id);if(x)x.qty+=d;c=c.filter(x=>x.qty>0);YPC.saveCart(c);render()}
+let total=0;root.innerHTML=c.map(x=>{let p=YPC_PRODUCTS.find(y=>y.id===x.id);if(!p)return'';total+=p.price*x.qty;return `<div class="cart-row"><div><strong>${p.name}</strong><small>${p.category} / ${p.id}</small><small>${YPC.money(p.price)} each</small><small class="ypc-stock" data-ypc-stock="${p.id}">IN STOCK</small></div><div class="quantity"><button onclick="changeQty('${p.id}',-1)">−</button>${x.qty}<button onclick="changeQty('${p.id}',1)">＋</button></div><strong>${YPC.money(p.price*x.qty)}</strong></div>`}).join('')+`<div class="total-row"><span>TOTAL</span><span>${YPC.money(total)}</span></div><div class="notice">このサイトの注文はデモです。クレジットカード情報などの入力や実際の支払いはありません。</div><a class="btn" href="checkout.html">PROCEED TO ORDER　→</a> <button class="btn secondary" onclick="clearCart()">CLEAR CART</button>`}
+function changeQty(id,d){if(d>0){alert('限定1点の商品です。数量は1点までです。');return}let c=YPC.cart(),x=c.find(x=>x.id===id);if(x)x.qty=0;c=c.filter(x=>x.qty>0);YPC.saveCart(c);render()}
 function clearCart(){YPC.saveCart([]);render()}render();
-</script>
-<script src="../ypc-shared/ypc-global.js" defer></script>
-</body></html>
+</script><script src="ypc-shared/ypc-global.js"></script></body></html>

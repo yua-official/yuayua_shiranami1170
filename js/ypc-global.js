@@ -1,51 +1,16 @@
-
-(function(){
- const KEY='ypc_inventory_v1';
- const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
- const save=o=>localStorage.setItem(KEY,JSON.stringify(o));
- function productId(card,i){return card.getAttribute('data-product-id')||card.id||('ypc-item-'+i)}
- function setupInventory(){
-  const cards=[...document.querySelectorAll('[data-product],.product-card,.product-item,.item-card')];
-  cards.forEach((card,i)=>{
-   const id=productId(card,i), state=load(), sold=state[id]==='sold';
-   if(!card.querySelector('.ypc-online-exclusive')){
-    const tag=document.createElement('span');tag.className='ypc-online-exclusive';tag.textContent='ONLINE EXCLUSIVE';card.appendChild(tag);
-   }
-   let price=card.querySelector('.price,[data-price],.product-price');
-   if(price) price.classList.add('ypc-price');
-   let stock=card.querySelector('.ypc-stock');
-   if(!stock){stock=document.createElement('span');stock.className='ypc-stock';card.appendChild(stock)}
-   stock.classList.toggle('is-soldout',sold);stock.textContent=sold?'SOLD OUT':'IN STOCK';
-   card.querySelectorAll('button,.buy-button,[data-buy]').forEach(btn=>{
-    if(sold){btn.disabled=true;btn.classList.add('ypc-buy-disabled');btn.textContent=btn.textContent.trim()||'SOLD OUT'}
-    else if(!btn.dataset.ypcBound){
-     btn.dataset.ypcBound='1';
-     btn.addEventListener('click',function(){
-      const s=load();if(s[id]==='sold'){setupInventory();return}
-      const ok=window.confirm('この商品を購入済みにして、在庫を売切れにしますか？（デモ購入）');
-      if(!ok)return;s[id]='sold';save(s);setupInventory();
-     },true);
-    }
-   });
-  });
- }
- function shell(){
-  if(!document.querySelector('.ypc-menu-toggle')){
-   const toggle=document.createElement('button');toggle.className='ypc-menu-toggle';toggle.type='button';toggle.setAttribute('aria-label','メニュー');toggle.textContent='☰';
-   const drawer=document.createElement('nav');drawer.className='ypc-drawer';drawer.setAttribute('aria-label','サイトメニュー');
-   const links=[['HOME','index.html'],['CONTENTS','contents.html'],['OMIKUJI','omikuji.html'],['ACCESS INFO','access.html'],['SITE CREATOR','creator.html'],['TERMS','terms.html']];
-   links.forEach(([label,href])=>{const a=document.createElement('a');a.textContent=label;a.href=href;drawer.appendChild(a)});
-   const shade=document.createElement('div');shade.className='ypc-drawer-backdrop';
-   const close=()=>{drawer.classList.remove('is-open');shade.classList.remove('is-open')};
-   toggle.addEventListener('click',()=>{drawer.classList.toggle('is-open');shade.classList.toggle('is-open')});shade.addEventListener('click',close);
-   document.body.append(toggle,drawer,shade);
-  }
-  if(!document.querySelector('.ypc-top')){
-   const b=document.createElement('button');b.className='ypc-top';b.type='button';b.setAttribute('aria-label','ページ上部へ');b.textContent='↑';
-   b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(b);
-   window.addEventListener('scroll',()=>b.classList.toggle('is-visible',window.scrollY>260),{passive:true});
-  }
- }
- function init(){shell();setupInventory()}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+/* YPC shared UI and demo inventory */
+(()=>{'use strict';
+const STOCK_KEY='ypcDemoInventoryV2';
+const read=()=>{try{return JSON.parse(localStorage.getItem(STOCK_KEY)||'{}')}catch(e){return{}}};
+const write=v=>localStorage.setItem(STOCK_KEY,JSON.stringify(v));
+const sold=id=>!!read()[id];
+const stockMarkup=id=>`<span class="ypc-stock ${sold(id)?'is-sold':''}" data-ypc-stock="${id}">${sold(id)?'SOLD OUT':'IN STOCK'}</span>`;
+const setSold=id=>{const s=read();s[id]=true;write(s);document.querySelectorAll(`[data-ypc-stock="${CSS.escape(id)}"]`).forEach(el=>{el.textContent='SOLD OUT';el.classList.add('is-sold')});document.querySelectorAll(`[data-ypc-buy="${CSS.escape(id)}"]`).forEach(b=>{b.disabled=true;b.classList.add('ypc-sold-button');b.textContent='SOLD OUT'})};
+window.YPCInventory={isAvailable:id=>!sold(id),markSold:setSold,render:id=>stockMarkup(id),refresh(){document.querySelectorAll('[data-ypc-stock]').forEach(el=>{const id=el.dataset.ypcStock;el.textContent=sold(id)?'SOLD OUT':'IN STOCK';el.classList.toggle('is-sold',sold(id))});document.querySelectorAll('[data-ypc-buy]').forEach(b=>{if(sold(b.dataset.ypcBuy)){b.disabled=true;b.classList.add('ypc-sold-button');b.textContent='SOLD OUT'}})}};
+function init(){if(!document.getElementById('ypcBackTop')){const b=document.createElement('button');b.id='ypcBackTop';b.type='button';b.setAttribute('aria-label','ページの先頭へ戻る');b.textContent='↑';b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(b);const vis=()=>b.classList.toggle('visible',window.scrollY>350);window.addEventListener('scroll',vis,{passive:true});vis()}
+ document.querySelectorAll('.product-card').forEach(card=>{const id=card.querySelector('a[href*="product.html?id="]')?.href;const pid=id?new URL(id).searchParams.get('id'):card.dataset.productId;if(!pid)return;if(!card.querySelector('[data-ypc-stock]')){const price=card.querySelector('.price');(price||card.querySelector('.product-body')||card).insertAdjacentHTML(price?'afterend':'beforeend',stockMarkup(pid)+'<span class="ypc-exclusive">ONLINE EXCLUSIVE</span><span class="ypc-exclusive limited">LIMITED EDITION · 1</span>')}card.querySelectorAll('button').forEach(b=>{b.dataset.ypcBuy=pid;if(sold(pid)){b.disabled=true;b.classList.add('ypc-sold-button');b.textContent='SOLD OUT'}})});
+ const detail=document.getElementById('productDetail');if(detail&&!detail.querySelector('[data-ypc-stock]')){const id=new URLSearchParams(location.search).get('id');if(id){const price=detail.querySelector('.price');if(price)price.insertAdjacentHTML('afterend',stockMarkup(id)+'<div><span class="ypc-exclusive">ONLINE EXCLUSIVE</span><span class="ypc-exclusive limited">LIMITED EDITION · 1</span></div>');const btn=document.getElementById('add');if(btn){btn.dataset.ypcBuy=id;if(sold(id)){btn.disabled=true;btn.textContent='SOLD OUT';btn.classList.add('ypc-sold-button')}}}}
+ window.YPCInventory.refresh();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
